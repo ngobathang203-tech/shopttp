@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  php-apache:
+    build: .
+    container_name: ttp_shop_web
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    networks:
+      - shop-network
+
+  db:
+    image: mysql:8.0
+    container_name: ttp_shop_db
+    restart: always
+    environment:
+      MYSQL_DATABASE: shop_database
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      # Lưu ý: tên file SQL phải khớp chính xác với file trong thư mục
+      - "./shopttp (5).sql:/docker-entrypoint-initdb.d/db.sql"
+    networks:
+      - shop-network
+
+networks:
+  shop-network:
+    driver: bridge
+
+volumes:
+  db_data:
