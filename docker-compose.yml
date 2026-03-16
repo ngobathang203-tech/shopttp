@@ -5,7 +5,7 @@ services:
     build: .
     container_name: ttp_shop_web
     ports:
-      - "8080:80"
+       - "0.0.0.0:8080:80"
     volumes:
       - .:/var/www/html
     networks:
